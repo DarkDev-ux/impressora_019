@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFO GALLO | Tecnologia em Impressão</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIÁVEIS & RESET --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --primary: #00f3ff; /* Neon Cyan */
+            --secondary: #00ff88; /* Neon Green */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --shadow-neon: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- UTILITÁRIOS & ANIMAÇÕES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 100px 0; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: #000;
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--secondary);
+        }
+
+        /* Animação de Scroll (Fade Up) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: 0.4s;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: var(--glass-border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Menu Mobile Hamburguer */
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de fundo animado */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--primary), transparent 30%);
+            animation: rotate 10s linear infinite;
+            opacity: 0.05;
+            top: -50%;
+            left: -50%;
+        }
+
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 3s infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* --- SOBRE --- */
+        .about {
+            background: #080808;
+            position: relative;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        .about-text p { margin-bottom: 15px; color: #ccc; }
+        
+        .about-img {
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1581092921461-eab6245b0264?auto=format&fit=crop&w=800&q=80') center/cover;
+            border-radius: 20px;
+            box-shadow: -20px 20px 0 var(--bg-card);
+            border: var(--glass-border);
+        }
+
+        /* --- SERVIÇOS (CARDS) --- */
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: var(--glass-border);
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .card:hover i { color: var(--secondary); transform: scale(1.1); }
+
+        .card h3 { margin-bottom: 15px; font-size: 1.2rem; }
+        .card p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- LOCAÇÃO PREMIUM --- */
+        .rental {
+            background: linear-gradient(45deg, #050505, #0f0f0f);
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+        }
+
+        .rental-container {
+            text-align: center;
+            background: rgba(0, 243, 255, 0.02);
+            padding: 60px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+        }
+
+        .rental h2 { color: var(--primary); margin-bottom: 20px; }
+        .feature-list {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+        .feature-item i { color: var(--secondary); }
+
+        /* --- GALERIA --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- PAGAMENTO --- */
+        .payment { text-align: center; }
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .method {
+            background: #111;
+            padding: 20px 40px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .method:hover { border-color: var(--secondary); box-shadow: 0 0 15px rgba(0, 255, 136, 0.2); }
+        .method i { font-size: 2rem; color: #fff; margin-bottom: 10px; }
+
+        /* --- CONTATO --- */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .contact-form {
+            flex: 1;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: var(--glass-border);
+        }
+        .contact-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020202;
+            padding: 50px 0 20px;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+        .socials { margin-bottom: 20px; }
+        .socials a {
+            margin: 0 10px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+        .socials a:hover { color: var(--primary); }
+
+        /* --- BOTÃO FLUTUANTE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; } /* Simplificação para mobile */
+            .menu-toggle { display: block; color: #fff; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img { height: 250px; }
+            .btn { width: 100%; margin: 10px 0 0 0; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">IMPRESSORAS <span>019</span></a>
+                <ul class="nav-links">
+                      <li><a href="index.html" class="active">Home</a></li> <li><a href="sobre.html">Sobre</a></li>
+                         <li><a href="servicos.html">Serviços</a></li>
+                      <li><a href="locacao.html">Locação</a></li>
+                     <li><a href="contato.html">Contato</a></li>
+                </ul>
+                <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content reveal">
+            <h1>Soluções Inteligentes em Impressão</h1>
+            <p>Inovação, tecnologia e performance para impulsionar o seu negócio. O futuro da impressão começa aqui.</p>
+            <a href="#contact" class="btn btn-primary">Solicitar Orçamento</a>
+            <a href="https://wa.me/seunumero" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> Falar Agora</a>
+        </div>
+    </section>
+
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h2>Quem Somos</h2>
+                    <p>A <strong>INFO GALLO</strong> não é apenas uma empresa de manutenção; somos parceiros estratégicos na gestão de documentos e equipamentos.</p>
+                    <p>Com anos de experiência e um olhar voltado para o futuro, oferecemos suporte técnico de elite, equipamentos de última geração e soluções personalizadas que garantem a continuidade do seu negócio sem falhas.</p>
+                    <div style="margin-top: 20px;">
+                        <span><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Suporte Ágil</span> &nbsp;&nbsp;
+                        <span><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Técnicos Certificados</span>
+                    </div>
+                </div>
+                <div class="about-img reveal"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services section-padding">
+        <div class="container">
+            <h2 class="reveal">Nossas Soluções</h2>
+            <div class="cards-grid">
+                <div class="card reveal">
+                    <i class="fas fa-tools"></i>
+                    <h3>Manutenção Técnica</h3>
+                    <p>Reparos preventivos e corretivos com diagnóstico preciso e peças originais.</p>
+                </div>
+                <div class="card reveal">
+                    <i class="fas fa-print"></i>
+                    <h3>Venda de Impressoras</h3>
+                    <p>Os melhores modelos do mercado para uso doméstico, corporativo e industrial.</p>
+                </div>
+                <div class="card reveal">
+                    <i class="fas fa-tint"></i>
+                    <h3>Insumos & Peças</h3>
+                    <p>Toners, cartuchos e acessórios de alta performance com garantia de qualidade.</p>
+                </div>
+                <div class="card reveal">
+                    <i class="fas fa-building"></i>
+                    <h3>Locação Empresarial</h3>
+                    <p>Outsourcing de impressão completo para reduzir custos e otimizar processos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rental" class="rental section-padding">
+        <div class="container">
+            <div class="rental-container reveal">
+                <h2>Planos de Locação Corporativa</h2>
+                <p>Pare de gastar com depreciação de máquinas. Tenha sempre equipamentos novos e suporte incluso.</p>
+                
+                <div class="feature-list">
+                    <div class="feature-item"><i class="fas fa-check"></i> Manutenção Inclusa</div>
+                    <div class="feature-item"><i class="fas fa-check"></i> Reposição de Toner</div>
+                    <div class="feature-item"><i class="fas fa-check"></i> Máquina Reserva</div>
+                    <div class="feature-item"><i class="fas fa-check"></i> Gestão de Custos</div>
+                </div>
+                
+                <a href="#contact" class="btn btn-secondary">Consultar Planos</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery section-padding" style="background: #0a0a0a;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;" class="reveal">Tecnologia em Foco</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1612815154858-60aa4c4603e1?auto=format&fit=crop&w=500&q=60" alt="Impressora 1">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus" style="color:#fff; font-size: 2rem;"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1563752532-6a78229b1422?auto=format&fit=crop&w=500&q=60" alt="Impressora 2">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus" style="color:#fff; font-size: 2rem;"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=500&q=60" alt="Tech Office">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus" style="color:#fff; font-size: 2rem;"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=500&q=60" alt="Corporate">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus" style="color:#fff; font-size: 2rem;"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment section-padding">
+        <div class="container reveal">
+            <h2>Facilidade no Pagamento</h2>
+            <p style="color: #888;">Aceitamos diversas formas para agilizar o seu atendimento.</p>
+            <div class="payment-methods">
+                <div class="method">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>Cartão de Crédito</h4>
+                </div>
+                <div class="method">
+                    <i class="fas fa-qrcode"></i>
+                    <h4>PIX Instantâneo</h4>
+                </div>
+                <div class="method">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h4>Boleto / Contrato</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact section-padding" style="background: #080808;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px;" class="reveal">Fale Conosco</h2>
+            <div class="contact-container reveal">
+                <div class="contact-info">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">INFO GALLO</h3>
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--secondary); width: 20px;"></i> Rua da Tecnologia, 1000 - Tech Park</p>
+                    <p style="margin: 10px 0;"><i class="fas fa-envelope" style="color: var(--secondary); width: 20px;"></i> contato@infogallo.com.br</p>
+                    <p><i class="fas fa-phone" style="color: var(--secondary); width: 20px;"></i> (11) 99999-9999</p>
+                    
+                    <div style="width: 100%; height: 200px; background: #222; margin-top: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px dashed #444;">
+                        <span style="color: #666;">Mapa Interativo Carregando...</span>
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Seu Nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Seu E-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Seu Telefone">
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="5" placeholder="Como podemos ajudar?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="color: #555; font-size: 0.8rem;">&copy; 2024 INFO GALLO. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/seunumero" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Animação de Scroll (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver(revealCallback, revealOptions);
+
+        revealElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Efeito de Glassmorphism no Header ao rolar
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '10px 0';
+                header.style.background = 'rgba(5, 5, 5, 0.95)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.background = 'rgba(5, 5, 5, 0.8)';
+            }
+        });
+
+        // Menu Mobile (Lógica simples)
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.right = '20px';
+                navLinks.style.background = '#111';
+                navLinks.style.padding = '20px';
+                navLinks.style.borderRadius = '10px';
+                navLinks.style.border = '1px solid #333';
+            }
+        });
+    </script>
+</body>
+</html>
